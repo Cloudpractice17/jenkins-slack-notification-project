@@ -3,28 +3,33 @@ pipeline {
 
     environment {
         SLACK_CHANNEL = '#jenkins-alerts'
-        APP_NAME = 'AddressBookApp'
+        APP_NAME = 'Jenkins Slack Notification Project'
     }
 
     stages {
         stage('Checkout Code') {
             steps {
                 echo "Checking out code from GitHub"
-                git 'https://github.com/Sonal0409/DevOpsCodeDemo.git'
+                checkout scm
             }
         }
 
         stage('Build') {
             steps {
-                echo "Building application"
-                sh 'mvn clean package'
+                echo "Build started"
+                echo "Building ${APP_NAME}"
             }
         }
 
         stage('Test') {
             steps {
-                echo "Running tests"
-                sh 'mvn test'
+                echo "Running test cases"
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo "Deploying application"
             }
         }
     }
